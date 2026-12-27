@@ -1,0 +1,10 @@
+import {getSettings} from "@/lib/content";
+export const metadata={title:"Uvjeti kupnje"};
+const s:[string,string][]=[
+["Prodavatelj","[PUNI NAZIV OPG-a], Bukovac Svetojanski 33c, 10450 Jastrebarsko. OIB: [UPISATI OIB]. MIBPG: [UPISATI]. Telefon: +385 99 5121 512. Email: daniel.kurtic@gmail.com."],
+["Narudžba","Narudžba se šalje putem obrasca. Na stranici nema kartičnog plaćanja. Nazvat ćemo vas radi potvrde dostupnosti, ukupne cijene i troška dostave. Ugovor je sklopljen kada potvrdite narudžbu."],
+["Cijene, preuzimanje i plaćanje","Cijene su izražene u eurima. Proizvode možete osobno preuzeti u Jastrebarskom ili naručiti dostavu uz plaćanje pouzećem. Trošak i rok dostave: [UPISATI]."],
+["Jednostrani raskid ugovora","Od ugovora sklopljenog na daljinu možete odustati u roku od 14 dana od primitka robe, bez navođenja razloga. Dovoljna je jasna izjava poslana na naš email ili adresu. Robu vratite najkasnije 14 dana nakon te izjave; izravne troškove povrata snosi kupac. Uplaćeni iznos, uključujući standardnu dostavu, vraćamo najkasnije 14 dana od primitka izjave, a povrat možemo zadržati dok ne primimo robu ili dokaz da je poslana."],
+["Iznimke","Pravo na raskid nije dostupno za robu koja je lako pokvarljiva ili kratkog roka trajanja te za zapečaćenu robu koja se zbog zdravstvenih ili higijenskih razloga ne može vratiti ako je nakon dostave otpečaćena."],
+["Reklamacije","Pisani prigovor možete poslati poštom ili emailom. Odgovorit ćemo pisanim putem u roku od 15 dana od primitka. Za neispravne proizvode imate prava prema propisima o odgovornosti za materijalne nedostatke."]];
+export default async function P(){const c=await getSettings();return <article className="wrap max-w-3xl space-y-4 py-12"><h1 className="text-4xl">Opći uvjeti kupnje</h1>{s.map(([t,d])=><section key={t}><h2 className="mb-2 text-2xl">{t}</h2><p>{d.replace("[PUNI NAZIV OPG-a]",c.name).replace("[UPISATI OIB]",c.oib||"[UPISATI OIB]").replaceAll("Bukovac Svetojanski 33c, 10450 Jastrebarsko",c.address).replaceAll("+385 99 5121 512",c.phone).replaceAll("daniel.kurtic@gmail.com",c.email)}</p></section>)}</article>}

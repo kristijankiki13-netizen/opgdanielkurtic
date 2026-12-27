@@ -1,0 +1,5 @@
+import {Google} from "@/lib/google";
+export function GoogleReviews({title,g}:{title:string;g:Google}){return <section className="wrap py-20"><h2 className="text-3xl">{title}</h2>
+<p className="mt-3"><span translate="no">Google Maps</span>: <b>{g.rating.toFixed(1)} / 5.0</b> <span className="text-amber-500">★</span> (broj ocjena: {g.userRatingCount})</p>
+<div className="my-8 grid gap-6 md:grid-cols-3">{g.reviews.map(r=><figure key={r.name} className="rounded-2xl border border-med/30 bg-white p-6"><figcaption>{r.authorAttribution.uri?<a className="font-bold underline" href={r.authorAttribution.uri} target="_blank" rel="noopener noreferrer">{r.authorAttribution.displayName}</a>:<b>{r.authorAttribution.displayName}</b>}<span className="block text-sm">{r.relativePublishTimeDescription}</span></figcaption><p aria-label={`${r.rating} od 5 zvjezdica`} className="my-2 text-xl text-amber-500">{"★".repeat(r.rating)}</p><blockquote>{(r.originalText||r.text)?.text}</blockquote></figure>)}</div>
+<a className="btn2" href={g.googleMapsUri} target="_blank" rel="noopener noreferrer">Pogledajte sve recenzije na Googleu</a></section>}

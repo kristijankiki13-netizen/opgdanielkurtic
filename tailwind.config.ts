@@ -1,0 +1,1 @@
+export default {content:["./app/**/*.tsx","./components/**/*.tsx"],theme:{extend:{colors:{krem:"#FAF8F3",ugljen:"#1F1C18",med:"#C88A1E",maslina:"#4A5D4E"},fontFamily:{serif:["var(--serif)"],sans:["var(--sans)"]}}}}
