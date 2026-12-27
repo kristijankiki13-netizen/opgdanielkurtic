@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer base{h1,h2,h3{@apply font-serif}:focus-visible{@apply outline outline-2 outline-maslina}}
+@layer components{
+.wrap{@apply mx-auto max-w-6xl px-5}
+.btn{@apply inline-block rounded-full bg-med px-6 py-3 font-semibold text-ugljen transition hover:brightness-110 disabled:opacity-50}
+.btn2{@apply inline-block rounded-full border border-ugljen/30 px-6 py-3 hover:border-ugljen}
+.input{@apply mt-1 w-full rounded-lg border border-ugljen/25 bg-white px-4 py-3}
+}

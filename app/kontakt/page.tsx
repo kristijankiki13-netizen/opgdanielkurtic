@@ -1,0 +1,3 @@
+import {ContactForm} from "@/components/forms";
+export const metadata={title:"Kontakt"};
+export default function P(){return <div className="wrap py-12"><h1 className="mb-8 text-4xl">Kontakt</h1><div className="grid gap-10 md:grid-cols-2"><ContactForm/><div className="space-y-3"><p>Bukovac Svetojanski 33c, 10450 Jastrebarsko</p><p><a href="tel:+385995121512">+385 99 5121 512</a></p><p><a href="mailto:daniel.kurtic@gmail.com">daniel.kurtic@gmail.com</a></p><iframe title="Karta" loading="lazy" className="h-80 w-full border-0" src="https://maps.google.com/maps?q=Bukovac+Svetojanski+33c,+10450+Jastrebarsko&output=embed"/></div></div></div>}
